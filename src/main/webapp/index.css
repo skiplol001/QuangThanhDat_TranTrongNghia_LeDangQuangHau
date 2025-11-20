@@ -1,0 +1,99 @@
+/* Cài đặt chung */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* Container chính của màn hình menu */
+#main-menu {
+    width: 100%;
+    height: 100%;
+    
+    /* ĐƯỜNG DẪN HÌNH ẢNH: Đảm bảo ảnh nằm ở /game-banhang/imges/bg_menu.png */
+    /* Nếu bạn đã dùng EL trong JSP, đường dẫn tương đối này (từ Context Root) có thể hoạt động */
+    /* TỐT NHẤT LÀ DÙNG ĐƯỜNG DẪN TUYỆT ĐỐI ĐÃ KHẮC PHỤC LỖI TRƯỚC ĐÓ: */
+    background-image: url('/game-banhang/images/bg_menu.png'); 
+    
+    background-size: cover;
+    background-position: center;
+    position: relative; 
+    display: flex; /* Dùng flexbox để căn chỉnh nội dung */
+    justify-content: flex-start; /* Nội dung ở bên trái */
+    align-items: center;
+}
+
+/* ------------------------------------------- */
+/* TÊN GAME: Vị trí và Hiệu ứng Vàng Mờ */
+/* ------------------------------------------- */
+#game-title {
+    position: absolute;
+    
+    /* VỊ TRÍ: Góc phải, căn giữa (tương đối) */
+    top: 50%; 
+    left: 65%; 
+    transform: translate(-50%, -50%); /* Căn giữa hoàn hảo */
+    
+    /* KIỂU DÁNG */
+    font-size: 3.5em; 
+    font-family: 'Times New Roman', serif; 
+    color: #FFFFFF; /* CHỮ MÀU TRẮNG */
+    text-align: center;
+    white-space: nowrap;
+    
+    /* HIỆU ỨNG VIỀN VÀNG NHẠT CÓ ĐỘ MỜ (Glow effect) */
+    text-shadow: 
+        0 0 10px rgba(255, 255, 150, 0.8), 
+        0 0 20px rgba(255, 255, 150, 0.6),
+        0 0 30px rgba(255, 255, 150, 0.4), 
+        0 0 4px #000; /* Bóng đen nhỏ làm nổi bật */
+    
+    z-index: 10;
+}
+
+
+/* Khối chứa các nút menu */
+#menu-container {
+    width: 250px; 
+    height: 400px; 
+    position: absolute; 
+    top: 50%; 
+    left: 100px; 
+    transform: translateY(-50%);
+    padding: 20px;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; 
+    align-items: center;
+}
+
+/* Kiểu dáng cho các nút */
+.menu-button {
+    width: 100%;
+    padding: 15px 10px;
+    margin: 10px 0;
+    
+    font-size: 1.2em;
+    font-family: 'Arial', sans-serif; 
+    color: #fff;
+    
+    background-color: #333;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.menu-button:hover {
+    background-color: #555;
+    transform: scale(1.05);
+    border-color: #f00; 
+}
+
+.menu-button:active {
+    background-color: #000;
+    transform: scale(1.0);
+}
